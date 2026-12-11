@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">MedMinder</string>
+    <string name="reminder_channel_name">Nhắc uống thuốc</string>
+    <string name="reminder_channel_desc">Thông báo nhắc giờ uống thuốc hằng ngày</string>
+</resources>

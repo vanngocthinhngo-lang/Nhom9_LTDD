@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Ảnh chụp đơn thuốc được lưu tạm trong cacheDir/anh_don_thuoc -->
+    <cache-path name="anh_don_thuoc" path="anh_don_thuoc/" />
+    <!-- Báo cáo PDF (lịch sử uống thuốc + chỉ số sức khỏe) được lưu tạm trong cacheDir/bao_cao -->
+    <cache-path name="bao_cao" path="bao_cao/" />
+</paths>

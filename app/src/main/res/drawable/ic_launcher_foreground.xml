@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Biểu tượng MedMinder: viên thuốc (capsule) đặt trong vòng đồng hồ,
+         thể hiện đúng ý nghĩa "nhắc uống thuốc đúng giờ". -->
+    <!-- Vòng đồng hồ ngoài -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.2"
+        android:fillColor="#00000000"
+        android:pathData="M54,24 A30,30 0 1,0 54.01,24 Z" />
+    <!-- Vạch 12 giờ -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.2" android:fillColor="#00000000"
+        android:pathData="M54,24L54,31" />
+    <!-- Vạch 3 giờ -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.2" android:fillColor="#00000000"
+        android:pathData="M84,54L77,54" />
+    <!-- Viên thuốc (capsule) hai nửa -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,57l19,-19a10,10 0,1 1,15 15l-19,19a10,10 0,1 1,-15 -15Z" />
+    <path
+        android:fillColor="#FFC24D"
+        android:pathData="M45,47l14,14l-7,7a10,10 0,1 1,-15 -15Z" />
+</vector>

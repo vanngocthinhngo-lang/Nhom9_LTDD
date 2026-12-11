@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Phiên bản 1 màu của logo, dùng cho biểu tượng theo chủ đề (Android 13+). -->
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="4.2"
+        android:fillColor="#00000000"
+        android:pathData="M54,24 A30,30 0 1,0 54.01,24 Z" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="4.2" android:fillColor="#00000000"
+        android:pathData="M54,24L54,31" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="4.2" android:fillColor="#00000000"
+        android:pathData="M84,54L77,54" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M35,57l19,-19a10,10 0,1 1,15 15l-19,19a10,10 0,1 1,-15 -15Z" />
+</vector>
