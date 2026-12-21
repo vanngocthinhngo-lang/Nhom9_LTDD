@@ -4,3 +4,5 @@ local.properties
 .gradle/
 *.iml
 .idea/
+server/*.db*
+server/__pycache__/
