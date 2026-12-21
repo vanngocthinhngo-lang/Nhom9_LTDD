@@ -31,6 +31,10 @@ fun DangKyScreen(
     var email by remember { mutableStateOf("") }
     var matKhau by remember { mutableStateOf("") }
     var xacNhanMatKhau by remember { mutableStateOf("") }
+
+    var loiEmail by remember { mutableStateOf<String?>(null) }
+    var loiMatKhau by remember { mutableStateOf<String?>(null) }
+    var loiXacNhan by remember { mutableStateOf<String?>(null) }
     var loi by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
@@ -48,7 +52,7 @@ fun DangKyScreen(
         containerColor = BgApp
     ) { padding ->
         Column(
-            Modifier
+            modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
                 .padding(24.dp)
@@ -62,58 +66,154 @@ fun DangKyScreen(
 
             OutlinedTextField(
                 value = hoTen,
-                onValueChange = { hoTen = it; loi = null },
+                onValueChange = {
+                    hoTen = it
+                    loi = null
+                },
                 label = { Text("Họ và tên") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
+
             OutlinedTextField(
                 value = email,
-                onValueChange = { email = it; loi = null },
+                onValueChange = { input ->
+                    email = input
+                    loi = null
+
+                    val emailDaNhap = input.trim()
+                    loiEmail = when {
+                        emailDaNhap.isBlank() -> null
+                        !android.util.Patterns.EMAIL_ADDRESS
+                            .matcher(emailDaNhap).matches() ||
+                                !emailDaNhap.endsWith("@gmail.com", ignoreCase = true) ->
+                            "Nhập Gmail hợp lệ, ví dụ ten@gmail.com"
+                        else -> null
+                    }
+                },
                 label = { Text("Email") },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-            OutlinedTextField(
-                value = matKhau,
-                onValueChange = { matKhau = it; loi = null },
-                label = { Text("Mật khẩu (tối thiểu 6 ký tự)") },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
-                modifier = Modifier.fillMaxWidth()
-            )
-            OutlinedTextField(
-                value = xacNhanMatKhau,
-                onValueChange = { xacNhanMatKhau = it; loi = null },
-                label = { Text("Xác nhận mật khẩu") },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
+                isError = loiEmail != null,
+                supportingText = {
+                    loiEmail?.let { Text(it) }
+                },
                 modifier = Modifier.fillMaxWidth()
             )
 
-            if (loi != null) {
-                Text(loi!!, color = Rose, style = MaterialTheme.typography.bodySmall)
+            OutlinedTextField(
+                value = matKhau,
+                onValueChange = { input ->
+                    matKhau = input
+                    loi = null
+                    loiMatKhau = when {
+                        input.isBlank() -> null
+                        input.length < 6 -> "Mật khẩu cần có ít nhất 6 ký tự"
+                        else -> null
+                    }
+                    loiXacNhan = if (
+                        xacNhanMatKhau.isNotBlank() &&
+                        xacNhanMatKhau != input
+                    ) {
+                        "Mật khẩu xác nhận chưa khớp"
+                    } else {
+                        null
+                    }
+                },
+                label = { Text("Mật khẩu (tối thiểu 6 ký tự)") },
+                singleLine = true,
+                visualTransformation = PasswordVisualTransformation(),
+                isError = loiMatKhau != null,
+                supportingText = {
+                    loiMatKhau?.let { Text(it) }
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = xacNhanMatKhau,
+                onValueChange = { input ->
+                    xacNhanMatKhau = input
+                    loi = null
+                    loiXacNhan = when {
+                        input.isBlank() -> null
+                        input != matKhau -> "Mật khẩu xác nhận chưa khớp"
+                        else -> null
+                    }
+                },
+                label = { Text("Xác nhận mật khẩu") },
+                singleLine = true,
+                visualTransformation = PasswordVisualTransformation(),
+                isError = loiXacNhan != null,
+                supportingText = {
+                    loiXacNhan?.let { Text(it) }
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            loi?.let {
+                Text(it, color = Rose, style = MaterialTheme.typography.bodySmall)
             }
 
             Button(
                 onClick = {
-                    viewModel.dangKy(
-                        hoTen = hoTen,
-                        email = email,
-                        matKhau = matKhau,
-                        xacNhanMatKhau = xacNhanMatKhau,
-                        vaiTroChon = VaiTroConst.BENH_NHAN,
-                        onThanhCong = onDangKyThanhCong,
-                        onLoi = { thongDiep -> loi = thongDiep }
-                    )
+                    val emailDaNhap = email.trim()
+
+                    loiEmail = when {
+                        emailDaNhap.isBlank() -> "Vui lòng nhập Gmail"
+                        !android.util.Patterns.EMAIL_ADDRESS
+                            .matcher(emailDaNhap).matches() ||
+                                !emailDaNhap.endsWith("@gmail.com", ignoreCase = true) ->
+                            "Nhập Gmail hợp lệ, ví dụ ten@gmail.com"
+                        else -> null
+                    }
+
+                    loiMatKhau = when {
+                        matKhau.isBlank() -> "Vui lòng nhập mật khẩu"
+                        matKhau.length < 6 -> "Mật khẩu cần có ít nhất 6 ký tự"
+                        else -> null
+                    }
+
+                    loiXacNhan = when {
+                        xacNhanMatKhau.isBlank() -> "Vui lòng xác nhận mật khẩu"
+                        xacNhanMatKhau != matKhau -> "Mật khẩu xác nhận chưa khớp"
+                        else -> null
+                    }
+
+                    if (hoTen.isBlank()) {
+                        loi = "Vui lòng nhập họ và tên"
+                    } else if (
+                        loiEmail == null &&
+                        loiMatKhau == null &&
+                        loiXacNhan == null
+                    ) {
+                        viewModel.dangKy(
+                            hoTen = hoTen,
+                            email = emailDaNhap,
+                            matKhau = matKhau,
+                            xacNhanMatKhau = xacNhanMatKhau,
+                            vaiTroChon = VaiTroConst.BENH_NHAN,
+                            onThanhCong = onDangKyThanhCong,
+                            onLoi = { thongDiep -> loi = thongDiep }
+                        )
+                    }
                 },
                 enabled = !viewModel.dangXuLy,
-                modifier = Modifier.fillMaxWidth().height(50.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Teal)
-            ) { Text(if (viewModel.dangXuLy) "Đang tạo tài khoản..." else "Đăng ký") }
+            ) {
+                Text(
+                    if (viewModel.dangXuLy) "Đang tạo tài khoản..."
+                    else "Đăng ký"
+                )
+            }
 
-            TextButton(onClick = onQuayLaiDangNhap, modifier = Modifier.fillMaxWidth()) {
+            TextButton(
+                onClick = onQuayLaiDangNhap,
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Text("Đã có tài khoản? Đăng nhập")
             }
         }
