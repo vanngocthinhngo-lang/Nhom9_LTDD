@@ -151,3 +151,5 @@ object GeminiClient {
         }
     }
 }
+
+// Ket noi API Gemini AI - Do Thi Thuy Trang
