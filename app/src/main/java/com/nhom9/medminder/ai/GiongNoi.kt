@@ -126,3 +126,5 @@ Nếu câu nói không nhắc tới thuốc nào, trả về [].
         return "$soChuan ${donVi.lowercase()}"
     }
 }
+
+// Module nhap lieu bang giong noi - Do Thi Thuy Trang

@@ -100,3 +100,5 @@ class TroLyAiViewModel(app: Application) : AndroidViewModel(app) {
         return ganDay
     }
 }
+
+// ViewModel tro ly AI - Do Thi Thuy Trang

@@ -260,3 +260,5 @@ Nếu ảnh không phải đơn thuốc/vỏ hộp thuốc hoặc không đọc 
         return ra.toByteArray()
     }
 }
+
+// Logic tro ly AI - Do Thi Thuy Trang

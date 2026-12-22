@@ -284,3 +284,5 @@ private fun dinhDangVanBan(tho: String): AnnotatedString = buildAnnotatedString 
         }
     }
 }
+
+// Giao dien tro ly AI - Do Thi Thuy Trang
