@@ -42,3 +42,5 @@ suspend fun nhanDangVanBanTuAnh(context: Context, anhUri: Uri): List<String> =
             tiepTuc.resumeWithException(loi)
         }
     }
+
+// Module nhan dang van ban don thuoc (OCR) - Do Thi Thuy Trang
